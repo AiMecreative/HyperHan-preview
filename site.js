@@ -66,16 +66,34 @@ for (const link of document.querySelectorAll("[data-resource]")) {
   });
 }
 
+const compactSource = video.querySelector("source[media]");
+const compactLayout = window.matchMedia(compactSource.media);
+const widePoster = video.poster;
+function updateMappingPoster() {
+  video.poster = compactLayout.matches ? video.dataset.stackedPoster : widePoster;
+}
+updateMappingPoster();
+compactLayout.addEventListener("change", () => {
+  const time = video.currentTime;
+  updateMappingPoster();
+  video.addEventListener("loadedmetadata", () => { video.currentTime = time; }, { once: true });
+  video.load();
+});
+
+const mappingCharacters = ["林", "禁", "噤"];
+const secondsPerCharacter = 7.2;
+
 function updatePhase() {
   const time = video.currentTime;
-  if (time >= 6.8 && time < 9.2) {
-    phase.textContent = choose("Logarithmic map", "对数映射");
-  } else if (time >= 3.4 && time < 6.8) {
-    phase.textContent = choose("From 木 to 松, 柏 and 桐", "从木部到松、柏、桐");
-  } else if (time >= 1 && time < 3.4) {
-    phase.textContent = choose("Exponential map", "指数映射");
+  const index = Math.min(Math.floor(time / secondsPerCharacter), mappingCharacters.length - 1);
+  const glyph = mappingCharacters[index];
+  const elapsed = time - index * secondsPerCharacter;
+  if (elapsed < 1.2) {
+    phase.textContent = choose(`${glyph} · Read the IDS`, `${glyph} · 读入 IDS`);
+  } else if (elapsed < 4) {
+    phase.textContent = choose(`${glyph} · Parse tree of depth ${index + 1}`, `${glyph} · 展开深度为 ${index + 1} 的树`);
   } else {
-    phase.textContent = choose("Tangent features", "切平面上的特征");
+    phase.textContent = choose(`${glyph} · Map the tree to the hyperboloid`, `${glyph} · 将分解树映射到双曲面`);
   }
 }
 
