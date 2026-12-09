@@ -80,11 +80,23 @@ compactLayout.addEventListener("change", () => {
   video.load();
 });
 
-const mappingCharacters = ["林", "禁", "噤"];
+const mappingCharacters = ["呆", "保", "堡"];
 const secondsPerCharacter = 7.2;
 
 function updatePhase() {
   const time = video.currentTime;
+  const directStart = mappingCharacters.length * secondsPerCharacter;
+  if (time >= directStart) {
+    const elapsed = time - directStart;
+    if (elapsed < 4) {
+      phase.textContent = choose("Depth 3 · 木 → 相 → 霜 → 孀", "深度 3 · 木 → 相 → 霜 → 孀");
+    } else if (elapsed < 8) {
+      phase.textContent = choose("Depth 3 · 木 + 旦 → 查 → 渣", "深度 3 · 木 + 旦 → 查 → 渣");
+    } else {
+      phase.textContent = choose("堡 · 孀 · 渣 — three depth-3 trees", "堡 · 孀 · 渣 — 三棵深度为 3 的树");
+    }
+    return;
+  }
   const index = Math.min(Math.floor(time / secondsPerCharacter), mappingCharacters.length - 1);
   const glyph = mappingCharacters[index];
   const elapsed = time - index * secondsPerCharacter;

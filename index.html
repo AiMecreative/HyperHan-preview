@@ -8,7 +8,7 @@
   <title>HyperHan · Hyperbolic Structural Alignment for Zero-Shot Chinese Character Recognition</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
-  <script src="site.js" defer></script>
+  <script src="site.js?v=wood-components" defer></script>
 </head>
 <body id="top">
   <svg class="symbols" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -67,10 +67,10 @@
         </div>
         <div class="film">
           <div class="space-labels"><span><span class="en" lang="en">IDS → Tree</span><span class="zh" lang="zh-CN">IDS → 分解树</span></span><span><span class="en" lang="en">Lorentz hyperboloid</span><span class="zh" lang="zh-CN">洛伦兹双曲面</span></span></div>
-          <video id="mapping" autoplay muted loop playsinline preload="auto" poster="assets/ids-tree.jpg" data-stacked-poster="assets/ids-tree-stacked.jpg" width="1440" height="620" aria-label="The IDS for 林, 禁 and 噤 unfold into trees of increasing depth and map to points on a Lorentz hyperboloid" data-label-zh="林、禁、噤的 IDS 依次展开成深度不同的树，再映射到洛伦兹双曲面" aria-describedby="mapping-caption"><source media="(max-width: 52rem)" src="assets/ids-tree-stacked.mp4" type="video/mp4"><source src="assets/ids-tree.mp4" type="video/mp4"></video>
+          <video id="mapping" autoplay muted loop playsinline preload="auto" poster="assets/ids-tree.jpg?v=wood-components" data-stacked-poster="assets/ids-tree-stacked.jpg?v=wood-components" width="1440" height="620" aria-label="Nested IDS trees for 呆, 保 and 堡, followed by direct mappings for 孀 through 相 and 霜, and 渣 through 旦 and 查" data-label-zh="呆、保、堡的嵌套树映射到双曲面。孀和渣直接展示 IDS 与映射结果，同时标出相、霜、旦和查" aria-describedby="mapping-caption"><source media="(max-width: 52rem)" src="assets/ids-tree-stacked.mp4?v=wood-components" type="video/mp4"><source src="assets/ids-tree.mp4?v=wood-components" type="video/mp4"></video>
           <p id="phase" class="phase"></p>
         </div>
-        <p class="film-caption" id="mapping-caption"><span class="en" lang="en">In an Ideographic Description Sequence (IDS), ⿰ places two components side by side and ⿱ stacks them vertically. The two 木 leaves form 林. Adding 示 below gives 禁, and adding 口 to its left gives 噤. The longest path from operator to leaf grows from one edge to two, then three. On the Lorentz hyperboloid, the gold point marks 木. The positions of the three characters illustrate this nesting.</span><span class="zh" lang="zh-CN">在表意文字描述序列（IDS）中，⿰ 表示左右组合，⿱ 表示上下组合。两个“木”并排成“林”，“林”下加“示”成“禁”，“禁”左加“口”成“噤”。从最外层组合符到最深叶节点的路径依次有 1、2、3 条边。洛伦兹双曲面上的金点代表“木”，三个整字的位置示意它们逐层嵌套的关系。</span></p>
+        <p class="film-caption" id="mapping-caption"><span class="en" lang="en">In an IDS, ⿰ places components side by side and ⿱ stacks them vertically. Placing 口 above 木 gives 呆. Adding 亻 on the left gives 保, then adding 土 below gives 堡. The longest path from operator to leaf grows from one edge to two, then three. Two more depth-three examples map directly to the hyperboloid. In 孀, 木 is part of 相, which is nested inside 霜. In 渣, 日 and 一 form 旦. Placing 木 above 旦 gives 查, the component to the right of 氵. The gold point marks 木. The positions illustrate these relationships.</span><span class="zh" lang="zh-CN">在 IDS 中，⿰ 表示左右组合，⿱ 表示上下组合。“木”上加“口”成“呆”，“呆”左加“亻”成“保”，“保”下加“土”成“堡”。从最外层组合符到最深叶节点的路径依次有 1、2、3 条边。“孀”和“渣”的树深也都是 3，动画直接展示它们在双曲面上的映射。“孀”中的“木”先组成“相”，“相”又嵌在“霜”中。“渣”中的“日”和“一”组成“旦”，“木”在“旦”上组成“查”，“查”位于“氵”右侧。金点代表“木”，各点的位置示意这些嵌套关系。</span></p>
       </section>
       <section id="abstract" class="abstract section-rule" aria-labelledby="abstract-title">
         <h2 id="abstract-title"><span class="en" lang="en">Abstract</span><span class="zh" lang="zh-CN">摘要</span></h2>
