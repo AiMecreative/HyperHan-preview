@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f3">
+  <meta name="description" content="HyperHan aligns Chinese character images and their compositional structures in hyperbolic space for zero-shot recognition.">
+  <title>HyperHan · Hyperbolic Structural Alignment for Zero-Shot Chinese Character Recognition</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+  <svg class="symbols" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs>
+    <symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 2 8 4.5v10L12 21l-8-4.5v-10L12 2Zm0 9 8-4.5M12 11 4 6.5M12 11v10"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.61-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.63.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.54 2.34 1.1 2.91.84.09-.65.35-1.1.64-1.36-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.9-1.29 2.74-1.02 2.74-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.69-4.57 4.94.36.32.68.93.68 1.87v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></symbol>
+    <symbol id="i-paper" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5M7 10h6m-3-3v6"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5M7 10h6"/></symbol>
+  </defs></svg>
+  <a class="skip" href="#main"><span class="en" lang="en">Skip to paper</span><span class="zh" lang="zh-CN">跳至论文内容</span></a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="#top" class="brand" aria-label="HyperHan"><span class="seal" aria-hidden="true">漢</span>HyperHan</a>
+      <nav aria-label="Sections" data-label-zh="章节导航"><a href="#abstract"><span class="en" lang="en">Abstract</span><span class="zh" lang="zh-CN">摘要</span></a>
+        <a href="#results"><span class="en" lang="en">Results</span><span class="zh" lang="zh-CN">实验结果</span></a>
+        <a href="#citation"><span class="en" lang="en">Citation</span><span class="zh" lang="zh-CN">引用</span></a></nav>
+      <div class="languages" role="group" aria-label="Language" data-label-zh="语言"><button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button><button type="button" data-lang="zh-CN" lang="zh-CN" aria-pressed="false">中文</button></div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="paper-name">
+      <div class="wrap hero-inner">
+        <div class="venue" lang="en">AAAI 2027</div>
+        <h1 id="paper-name"><span class="wave" aria-hidden="true">👋</span><span lang="en">HyperHan</span></h1>
+        <p class="subtitle" lang="en">Hyperbolic Structural Alignment for Zero-Shot Chinese Character Recognition</p>
+        <div class="byline">
+          <ul class="author-list" aria-label="Authors" data-label-zh="作者" lang="en">
+            <li aria-describedby="equal-contribution">Rui Xu<sup>1,2<span class="author-star" aria-hidden="true">*</span></sup></li>
+            <li aria-describedby="equal-contribution">Shipeng Zhu<sup>1,2<span class="author-star" aria-hidden="true">*</span></sup></li>
+            <li>Meimei Yang<sup>3</sup></li>
+            <li>Hui Xue<sup>1,2<a class="author-email" href="mailto:hxue@seu.edu.cn" aria-label="Email corresponding author Hui Xue" data-label-zh="给通讯作者 Hui Xue 发邮件"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"></use></svg></a></sup></li>
+          </ul>
+          <div class="author-roles">
+            <span id="equal-contribution"><span aria-hidden="true">*</span> <span class="en" lang="en">Equal contribution</span><span class="zh" lang="zh-CN">同等贡献</span></span>
+            <span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"></use></svg> <span class="en" lang="en">Corresponding author</span><span class="zh" lang="zh-CN">通讯作者</span></span>
+          </div>
+          <div class="affiliations">
+            <p><sup>1</sup> <span class="en" lang="en">School of Computer Science and Engineering, Southeast University, China</span><span class="zh" lang="zh-CN">东南大学计算机科学与工程学院</span></p>
+            <p><sup>2</sup> <span class="en" lang="en">Key Laboratory of New Generation Artificial Intelligence Technology and Its Interdisciplinary Applications (Southeast University), Ministry of Education, China</span><span class="zh" lang="zh-CN">新一代人工智能技术与交叉应用教育部重点实验室（东南大学）</span></p>
+            <p><sup>3</sup> <span class="en" lang="en">School of Computer Science, School of Software, Nanjing University of Information Science and Technology</span><span class="zh" lang="zh-CN">南京信息工程大学计算机学院、软件学院</span></p>
+          </div>
+          <p class="contact"><a href="mailto:mecreative@seu.edu.cn" aria-label="Email Rui Xu at mecreative@seu.edu.cn" data-label-zh="给 Rui Xu 发邮件：mecreative@seu.edu.cn"><span class="contact-symbol" aria-hidden="true">🌐</span><span>mecreative@seu.edu.cn</span></a></p>
+        </div>
+        <div class="resources"><a class="resource primary" data-resource="weights" href="#resource-note"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cube"></use></svg><span class="en" lang="en">Model weights</span><span class="zh" lang="zh-CN">模型权重</span></a><a class="resource " data-resource="github" href="#resource-note"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-github"></use></svg><span class="en" lang="en">GitHub</span><span class="zh" lang="zh-CN">GitHub</span></a><a class="resource " data-resource="arxiv" href="#resource-note"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-paper"></use></svg><span class="en" lang="en">arXiv</span><span class="zh" lang="zh-CN">arXiv</span></a></div>
+        <p class="resource-note" id="resource-note" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+    <div class="wrap article">
+      <section class="geometry" id="geometry" aria-labelledby="geometry-title">
+        <div class="section-line">
+          <h2 id="geometry-title"><span class="en" lang="en">Geometry in motion</span><span class="zh" lang="zh-CN">空间映射演示</span></h2>
+          <span class="format"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cube"></use></svg><span lang="en">3D · Manim</span></span>
+        </div>
+        <div class="film">
+          <div class="space-labels"><span><span class="en" lang="en">Euclidean tangent space</span><span class="zh" lang="zh-CN">欧式切空间</span></span><span><span class="en" lang="en">Lorentz hyperboloid</span><span class="zh" lang="zh-CN">洛伦兹双曲面</span></span></div>
+          <video id="mapping" autoplay muted loop playsinline preload="auto" poster="assets/geometry.jpg" width="1440" height="420" aria-label="Wood radical 木 and its descendants 松, 柏 and 桐 in the tangent plane and Lorentz model" data-label-zh="木部与松、柏、桐在切平面和洛伦兹双曲面之间的映射" aria-describedby="mapping-caption"><source src="assets/geometry.mp4" type="video/mp4"></video>
+          <p id="phase" class="phase"></p>
+        </div>
+        <p class="film-caption" id="mapping-caption"><span class="en" lang="en">The gold point marks 木, the shared radical in 松, 柏 and 桐. In this example, 木 sits at the cone apex near the origin o. The three characters branch outward inside the cone. The exponential map takes these features onto the hyperboloid, and the logarithmic map returns them to the tangent plane.</span><span class="zh" lang="zh-CN">金色节点“木”是“松、柏、桐”共享的部首。示意图中，“木”位于靠近原点 o 的锥根，三个具体汉字沿锥内不同方向向外展开。指数映射把这组特征送上双曲面，对数映射再将其带回切平面。</span></p>
+      </section>
+      <section id="abstract" class="abstract section-rule" aria-labelledby="abstract-title">
+        <h2 id="abstract-title"><span class="en" lang="en">Abstract</span><span class="zh" lang="zh-CN">摘要</span></h2>
+        <div class="prose abstract-prose"><p><span class="en" lang="en">Chinese characters are recursively composed of general components according to spatial relations defined by Ideographic Description Characters (IDCs), forming intermediate structures and complete characters. The vast number of Chinese characters makes collecting sufficient data for every class impractical, motivating zero-shot recognition through shared components and composition rules.</span><span class="zh" lang="zh-CN">汉字由通用部件按照表意文字描述字符（IDC）定义的空间关系递归组合，形成中间结构与整字。由于字类数量庞大，很难为每个汉字收集充足的训练样本。共享部件及其组合规则为零样本识别提供了依据。</span></p>
+          <p><span class="en" lang="en">Existing methods either flatten IDS trees, weakening recursive dependencies, or preserve topology with structural encoders but still match complete character visual and structural representations in Euclidean space. Such matching may fail to capture the hierarchical alignment between textual and visual representations, distort the compositional relations among radicals and IDCs, weaken structural perception, and ultimately lead to suboptimal zero-shot recognition performance.</span><span class="zh" lang="zh-CN">已有方法往往将表意文字描述序列（IDS）树展平，削弱了递归依赖；另一些方法用结构编码器保留树的拓扑，却仍在欧式空间匹配整字的视觉表示与结构表示。这种匹配难以充分对齐两个模态的层次结构，还可能扭曲部件与 IDC 的组合关系，削弱模型对字形结构的感知，限制零样本识别性能。</span></p>
+          <p><span class="en" lang="en">To address these limitations, we propose <strong>HyperHan</strong>, a hyperbolic zero-shot framework that embeds character images and structures in the Lorentz model of hyperbolic space. The proposed Hyperbolic Multi-positive Contrastive Learning (HMCL) aligns multiple visual instances of the same character with a shared IDS tree representation. Subtree Compositional Entailment Learning (STCL) models the compositional relations among radicals and IDCs. Moreover, Semantic-Structural Position Embeddings (SSPE) encode fine-grained structural relations in character IDS trees.</span><span class="zh" lang="zh-CN">我们提出 <strong>HyperHan</strong>，将汉字图像与结构嵌入双曲空间的洛伦兹模型。双曲多正样本对比学习（HMCL）把同一汉字的多个视觉实例与共享的 IDS 树表示对齐。子树组合蕴含学习（STCL）刻画部件与 IDC 之间的组合关系。语义结构位置嵌入（SSPE）则对 IDS 树中细粒度的结构关系进行编码。</span></p>
+          <p><span class="en" lang="en">Experiments on zero-shot character recognition benchmarks show that HyperHan consistently improves zero-shot Chinese character recognition, while the learned structural prototypes transfer effectively to downstream Chinese text recognition.</span><span class="zh" lang="zh-CN">零样本汉字识别基准实验表明，HyperHan 持续提高了未见字的识别准确率。学到的结构原型也能有效迁移到下游中文文本识别任务。</span></p></div>
+      </section>
+      <section id="results" class="section-rule" aria-labelledby="results-title">
+        <h2 id="results-title"><span class="en" lang="en">Experimental results</span><span class="zh" lang="zh-CN">实验结果</span></h2>
+        <div class="result-row"><figure class="finding ">
+            <a class="plate " href="assets/paper/table-1.jpg" data-figure>
+              <img src="assets/paper/table-1.jpg" width="2548" height="783" alt="Zero-shot character accuracy by number of seen classes on ICDAR handwriting and CTW scene text. HyperHan leads in all ten settings." data-alt-zh="不同训练字类数下 ICDAR 手写字和 CTW 场景字的零样本识别准确率。HyperHan 在十项设置中均取得最高准确率。" loading="lazy" decoding="async">
+              <span class="expand"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-expand"></use></svg><span class="sr-only"><span class="en" lang="en">View full figure</span><span class="zh" lang="zh-CN">查看大图</span></span></span>
+            </a>
+            <figcaption>
+              <h3 class="figure-title"><span class="en" lang="en">Table 1. Recognizing unseen characters</span><span class="zh" lang="zh-CN">表 1　识别训练中未见的汉字</span></h3>
+              <p><span class="en" lang="en">HyperHan ranks first at every training scale. Its average top-1 accuracy reaches <strong>67.69%</strong> on ICDAR handwriting and <strong>26.61%</strong> on CTW scene text, up from 62.14% and 19.88% for GRSTR.</span><span class="zh" lang="zh-CN">在两个数据集的全部训练规模下，HyperHan 均取得最高准确率。ICDAR 手写字和 CTW 场景字的平均首选准确率分别为 <strong>67.69%</strong> 和 <strong>26.61%</strong>，GRSTR 的对应结果为 62.14% 和 19.88%。</span></p>
+            </figcaption>
+          </figure></div>
+        <div class="result-row pair feature-pair"><figure class="finding ">
+            <a class="plate " href="assets/paper/figure-3-right.jpg" data-figure>
+              <img src="assets/paper/figure-3-right.jpg" width="1397" height="1605" alt="HyperHan t-SNE projection with groups including 木, 林 and 森 and characters sharing 青." data-alt-zh="HyperHan 特征的 t-SNE 投影，展示木、林、森以及含青部件的汉字等分组。" loading="lazy" decoding="async">
+              <span class="expand"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-expand"></use></svg><span class="sr-only"><span class="en" lang="en">View full figure</span><span class="zh" lang="zh-CN">查看大图</span></span></span>
+            </a>
+            <figcaption>
+              <h3 class="figure-title"><span class="en" lang="en">Fig. 3 (right). Shared radicals in feature space</span><span class="zh" lang="zh-CN">图 3（右）　共享部件的特征分布</span></h3>
+              <p><span class="en" lang="en">Characters with related components cluster together in the t-SNE projection. The 木–林–森 group illustrates how shared structure can bring embeddings closer while individual characters remain distinguishable.</span><span class="zh" lang="zh-CN">在 t-SNE 投影中，共享部件的汉字形成邻近的簇。以木、林、森为例，三者的特征既体现了构形上的关联，也保留了字与字之间的区别。</span></p>
+            </figcaption>
+          </figure><figure class="finding ">
+            <a class="plate " href="assets/paper/figure-4.jpg" data-figure>
+              <img src="assets/paper/figure-4.jpg" width="1680" height="781" alt="Normalized feature shift after radical positions are swapped, comparing CCR-CLIP and HyperHan on handwriting and CTW." data-alt-zh="交换部件位置后，CCR-CLIP 和 HyperHan 在手写字与场景字上的归一化特征位移。" loading="lazy" decoding="async">
+              <span class="expand"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-expand"></use></svg><span class="sr-only"><span class="en" lang="en">View full figure</span><span class="zh" lang="zh-CN">查看大图</span></span></span>
+            </a>
+            <figcaption>
+              <h3 class="figure-title"><span class="en" lang="en">Fig. 4. Sensitivity to radical order</span><span class="zh" lang="zh-CN">图 4　对部件顺序的敏感性</span></h3>
+              <p><span class="en" lang="en">Swapping two radicals changes the character representation more for HyperHan on average than for CCR-CLIP, on both handwritten and scene characters. The model responds to where the parts sit even when the parts themselves stay the same.</span><span class="zh" lang="zh-CN">交换部件位置后，HyperHan 在手写字和场景字上的平均特征位移均大于 CCR-CLIP。即使部件本身保持不变，模型也能感知其空间排列的变化。</span></p>
+            </figcaption>
+          </figure></div>
+        <div class="result-row"><figure class="finding ">
+            <a class="plate strip" href="assets/paper/supp-2.jpg" data-figure>
+              <img src="assets/paper/supp-2.jpg" width="4158" height="741" alt="BCTR line accuracy at five training-data fractions, with Document, Handwriting, Scene and Web shown from left to right." data-alt-zh="从左至右为文档、手写、场景和网页四组曲线，横轴为训练数据比例，纵轴为 BCTR 整行识别准确率。" loading="lazy" decoding="async">
+              <span class="expand"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-expand"></use></svg><span class="sr-only"><span class="en" lang="en">View full figure</span><span class="zh" lang="zh-CN">查看大图</span></span></span>
+            </a>
+            <figcaption>
+              <h3 class="figure-title"><span class="en" lang="en">Supplementary Fig. 2. Learning from fewer labeled lines</span><span class="zh" lang="zh-CN">附录图 2　少量标注文本行下的识别</span></h3>
+              <p><span class="en" lang="en">HyperHan surpasses CCR-CLIP in all 20 combinations of domain and training fraction. With just <strong>1/20</strong> of the document training set, line accuracy rises from 33.9% to <strong>83.5%</strong>. Both models still struggle with handwriting at the smallest fractions.</span><span class="zh" lang="zh-CN">在四个领域、五种数据比例的全部 20 项设置中，HyperHan 的整行准确率均高于 CCR-CLIP。仅使用 <strong>1/20</strong> 的文档训练数据时，准确率就从 33.9% 提高至 <strong>83.5%</strong>。在标注最少的手写文本上，两种模型的准确率都很低。</span></p>
+            </figcaption>
+          </figure></div>
+        <div class="result-row pair visual-pair"><figure class="finding ">
+            <a class="plate " href="assets/paper/figure-5.jpg" data-figure>
+              <img src="assets/paper/figure-5.jpg" width="2030" height="1363" alt="Radical-query heat maps. Red dashed boxes mark the target in the original glyph; the following columns show HyperHan and CCR-CLIP attributions." data-alt-zh="部件查询热力图。红色虚线框标出字图中的目标部件，右侧比较 HyperHan 与 CCR-CLIP 的归因区域。" loading="lazy" decoding="async">
+              <span class="expand"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-expand"></use></svg><span class="sr-only"><span class="en" lang="en">View full figure</span><span class="zh" lang="zh-CN">查看大图</span></span></span>
+            </a>
+            <figcaption>
+              <h3 class="figure-title"><span class="en" lang="en">Fig. 5. Localizing a queried radical</span><span class="zh" lang="zh-CN">图 5　定位被查询的部件</span></h3>
+              <p><span class="en" lang="en">When asked to find 月 in 明, HyperHan responds most strongly on the right-hand component. Across the illustrated queries, its heat maps concentrate more closely on the marked targets than those of CCR-CLIP.</span><span class="zh" lang="zh-CN">在“明”中查询“月”时，HyperHan 的强响应落在右侧部件。在图示的查询样例中，它的激活区域比 CCR-CLIP 更贴近红色虚线框标出的目标部件。</span></p>
+            </figcaption>
+          </figure><figure class="finding ">
+            <a class="plate " href="assets/paper/supp-4c.jpg" data-figure>
+              <img src="assets/paper/supp-4c.jpg" width="1960" height="762" alt="Four BCTR scene-text crops with ground truth, CCR-CLIP and HyperHan predictions; green characters are correct and red ones are errors." data-alt-zh="四个 BCTR 场景文本样例及其标注、CCR-CLIP 与 HyperHan 的预测。绿色表示正确，红色表示错误。" loading="lazy" decoding="async">
+              <span class="expand"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-expand"></use></svg><span class="sr-only"><span class="en" lang="en">View full figure</span><span class="zh" lang="zh-CN">查看大图</span></span></span>
+            </a>
+            <figcaption>
+              <h3 class="figure-title"><span class="en" lang="en">Supplementary Fig. 4(c). Reading text in natural scenes</span><span class="zh" lang="zh-CN">附录图 4(c)　自然场景中的整行识别</span></h3>
+              <p><span class="en" lang="en">On the curved sign 新安社区人民调解委员会, CCR-CLIP reads the opening 新安 as 中国. The two substitutions appear in red. HyperHan recovers 新安 and correctly transcribes all four BCTR scene lines, including the two blurred advertisements in the bottom row.</span><span class="zh" lang="zh-CN">弧形招牌“新安社区人民调解委员会”中，CCR-CLIP 把“新安”误读为“中国”，错字用红色标出。HyperHan 读对了“新安”和下排模糊的广告文字，四个样例均与标注逐字一致。</span></p>
+            </figcaption>
+          </figure></div>
+      </section>
+      <section id="citation" class="section-rule cite" aria-labelledby="cite-title">
+        <div class="section-line"><h2 id="cite-title"><span class="en" lang="en">Citation</span><span class="zh" lang="zh-CN">引用</span></h2><span class="format" lang="en">BibTeX</span></div>
+        <p class="citation-box" lang="en">coming soon</p>
+      </section>
+    </div>
+  </main>
+  <footer><div class="wrap"><a class="brand footer-brand" href="#top"><span aria-hidden="true" class="seal">漢</span>HyperHan</a><span lang="en">AAAI 2027</span></div></footer>
+  <dialog id="viewer" aria-labelledby="viewer-title"><div id="viewer-scroll"><img id="viewer-image" alt=""></div><div class="viewer-bar"><span id="viewer-title"></span><div><button id="zoom" type="button" aria-label="Zoom in"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-minus"></use></svg></button><button id="close-viewer" type="button" aria-label="Close" data-label-zh="关闭"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg></button></div></div></dialog>
+</body>
+</html>
